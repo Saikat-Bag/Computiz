@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Notes Documentation</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet">
+
+    <!-- Prism.js for syntax highlighting -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <button class="toggle-btn" onclick="toggleDarkMode()">🌙 Dark Mode</button>
+
+    <div class="sidebar">
+        <h2>Python Notes</h2>
+        <input type="text" id="search-bar" placeholder="Search notes..." onkeyup="searchNotes()">
+        <nav>
+            <a href="#introduction" class="nav-link active" onclick="showPage('introduction', this)">Introduction</a>
+            <a href="#basics" class="nav-link" onclick="showPage('basics', this)">Basics & Syntax</a>
+            <a href="#data-types" class="nav-link" onclick="showPage('data-types', this)">Data Types</a>
+            <a href="#operators" class="nav-link" onclick="showPage('operators', this)">Python Operators</a>
+            <a href="#control-flow" class="nav-link" onclick="showPage('control-flow', this)">Control Flow</a>
+            <a href="#functions" class="nav-link" onclick="showPage('functions', this)">Functions</a>
+            <a href="#file-handling" class="nav-link" onclick="showPage('file-handling', this)">File Handling</a>
+            <a href="#error-handling" class="nav-link" onclick="showPage('error-handling', this)">Error Handling</a>
+            <a href="#oop" class="nav-link" onclick="showPage('oop', this)">Object-Oriented Programming</a>
+        </nav>
+    </div>
+
+    <div class="main">
+
+        <section id="introduction" class="active-section">
+            <h2>Introduction</h2>
+            <ul><h4>What is Python?</h4></ul>
+            <ul>
+                <p>Python is a High-level, interpreted, and easy-to-read programming language.
+                    It was created by Guido van Rossum, and released in 1991.</p>
+                <p>It is used for:</p>
+                <ul>
+                    <li>web development (server-side)</li>
+                    <li>software development</li>
+                    <li>mathematics</li>
+                    <li>system scripting..</li>
+                </ul>
+            </ul>
+
+
+            <div class="content">
+
+            </div>
+        </section>
+
+        <section id="basics">
+            <h2>1. Python Basics & Syntax</h2>
+            <p><b>Introduction:</b> High-level, interpreted, and easy-to-read programming language.</p>
+
+            <button class="collapsible">File Extensions</button>
+            <div class="content">
+                <ul>
+                    <li><code>.py</code> – Python source file</li>
+                    <li><code>.pyc</code> – Compiled Python bytecode</li>
+                </ul>
+            </div>
+
+            <button class="collapsible">Indentation & Line by Line Execution</button>
+            <div class="content">
+                <p>Python executes code line by line. Indentation defines blocks.</p>
+                <pre><code class="language-python">rain = True
+if rain == True:
+    print("It's raining")</code></pre>
+            </div>
+
+            <button class="collapsible">Variables & Comments</button>
+            <div class="content">
+                <ul>
+                    <li>Variables cannot start with a number</li>
+                    <li>Case-sensitive</li>
+                    <li>Store data values</li>
+                </ul>
+                <pre><code class="language-python">name = "Sai"
+age = 20
+
+# single-line comment
+"""
+Multi-line comment
+"""</code></pre>
+            </div>
+
+            <button class="collapsible">Design Principles</button>
+            <div class="content">
+                <ul>
+                    <li>DRY → Do Not Repeat Yourself</li>
+                    <li>KISS → Keep It Simple</li>
+                </ul>
+                <p>Program flow: Input → Logic → Output</p>
+            </div>
+        </section>
+
+        <section id="data-types">
+            <h2>2. Data Types</h2>
+
+            <button class="collapsible">Basic & Complex Types</button>
+            <div class="content">
+                <ul>
+                    <li>Basic: int, float, str, bool</li>
+                    <li>Complex: List, Tuple, Dictionary, Set</li>
+                </ul>
+            </div>
+
+            <button class="collapsible">Sequential Types</button>
+            <div class="content">
+                <ul>
+                    <li>String, List, Tuple</li>
+                    <li>Support indexing & slicing</li>
+                </ul>
+            </div>
+
+            <button class="collapsible">Hashable Types</button>
+            <div class="content">
+                <p>Used in sets and dictionary keys. Immutable types get a unique hash.</p>
+                <ul>
+                    <li>int, str, bool</li>
+                    <li>Tuple (with hashable elements)</li>
+                </ul>
+            </div>
+
+            <button class="collapsible">List & CRUD</button>
+            <div class="content">
+                <pre><code class="language-python">sample_list = ["Sai", "Dinesh", 11, 10, 20, 34]
+sample_list[0] = "Rahul"  # Update</code></pre>
+                <p>Supports CRUD: Create, Read, Update, Delete</p>
+            </div>
+
+            <button class="collapsible">Tuple</button>
+            <div class="content">
+                <pre><code class="language-python">my_tuple = (1, 2, 3)</code></pre>
+                <p>Ordered, immutable</p>
+            </div>
+
+            <button class="collapsible">Dictionary</button>
+            <div class="content">
+                <pre><code class="language-python">my_dict = {"name": "Alice", "age": 25}
+print(my_dict["name"])</code></pre>
+            </div>
+
+            <button class="collapsible">Set</button>
+            <div class="content">
+                <pre><code class="language-python">my_set = {1, 2, 3}</code></pre>
+                <p>Unordered, unique elements; supports set operations</p>
+            </div>
+
+            <button class="collapsible">📋 Syntax Summary</button>
+            <div class="content">
+                <div class="simple-table-container">
+                    <table class="clean-op-table">
+                        <thead>
+                            <tr>
+                                <th>Data Type</th>
+                                <th>Bracket Type</th>
+                                <th>Example Syntax</th>
+                                <th>Key Characteristic</th>
+                                <th>Duplicates?</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>List</td>
+                                <td>Square [ ]</td>
+                                <td><code>[1, 2, 2, 3]</code></td>
+                                <td>Ordered &amp; Changeable</td>
+                                <td>Allowed</td>
+                            </tr>
+                            <tr>
+                                <td>Tuple</td>
+                                <td>Round ( )</td>
+                                <td><code>(1, 2, 2, 3)</code></td>
+                                <td>Ordered &amp; Unchangeable</td>
+                                <td>Allowed</td>
+                            </tr>
+                            <tr>
+                                <td>Dict</td>
+                                <td>Curly { }</td>
+                                <td><code>{"key": "value"}</code></td>
+                                <td>Key-Value Pairs</td>
+                                <td>Keys must be unique</td>
+                            </tr>
+                            <tr>
+                                <td>Set</td>
+                                <td>Curly { }</td>
+                                <td><code>{1, 2, 3}</code></td>
+                                <td>Unordered &amp; Unique</td>
+                                <td>Automatically removed</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="operators">
+            <h2>3. Python Operators</h2>
+
+            <button class="collapsible">Arithmetic Operators (+, -, *, /, //, %, **)</button>
+            <div class="content">
+                <div class="simple-table-container">
+                    <table class="clean-op-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 15%;">Operator</th>
+                                <th style="width: 45%;">Meaning</th>
+                                <th style="width: 25%;">Example</th>
+                                <th style="width: 15%;">Output</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="code-badge">+</span></td>
+                                <td>Addition</td>
+                                <td><span class="code-badge">10 + 5</span></td>
+                                <td><span class="code-badge">15</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="code-badge">-</span></td>
+                                <td>Subtraction</td>
+                                <td><span class="code-badge">10 - 5</span></td>
+                                <td><span class="code-badge">5</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="code-badge">*</span></td>
+                                <td>Multiplication</td>
+                                <td><span class="code-badge">10 * 5</span></td>
+                                <td><span class="code-badge">50</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="code-badge">/</span></td>
+                                <td>Division (returns float)</td>
+                                <td><span class="code-badge">10 / 5</span></td>
+                                <td><span class="code-badge">2.0</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="code-badge">//</span></td>
+                                <td>Floor Division</td>
+                                <td><span class="code-badge">10 // 3</span></td>
+                                <td><span class="code-badge">3</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="code-badge">%</span></td>
+                                <td>Modulus (remainder)</td>
+                                <td><span class="code-badge">10 % 3</span></td>
+                                <td><span class="code-badge">1</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="code-badge">**</span></td>
+                                <td>Exponent (Power)</td>
+                                <td><span class="code-badge">2 ** 3</span></td>
+                                <td><span class="code-badge">8</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <button class="collapsible sub-collapsible">Run Example</button>
+                <div class="content">
+                    <pre><code class="language-python">a = 10
+b = 3
+print("Addition:", a + b)       # 13
+print("Subtraction:", a - b)    # 7
+print("Multiplication:", a * b) # 30
+print("Division:", a / b)       # 3.3333333333333335
+print("Floor Division:", a // b)# 3
+print("Modulus:", a % b)        # 1
+print("Exponent:", a ** b)      # 1000</code></pre>
+                </div>
+            </div>
+
+            <button class="collapsible">Comparison Operators (==, !=, &gt;, &lt;, &gt;=, &lt;=)</button>
+            <div class="content">
+                <p>Comparison Operators evaluate relationships between values and return a boolean.</p>
+                <div class="simple-table-container">
+                    <table class="clean-op-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 15%;">Operator</th>
+                                <th style="width: 45%;">Meaning</th>
+                                <th style="width: 25%;">Example</th>
+                                <th style="width: 15%;">Output</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="code-badge">==</span></td>
+                                <td>Equal to</td>
+                                <td><span class="code-badge">10 == 10</span></td>
+                                <td><span class="code-badge">True</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="code-badge">!=</span></td>
+                                <td>Not equal to</td>
+                                <td><span class="code-badge">10 != 5</span></td>
+                                <td><span class="code-badge">True</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="code-badge">&gt;</span></td>
+                                <td>Greater than</td>
+                                <td><span class="code-badge">10 &gt; 5</span></td>
+                                <td><span class="code-badge">True</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="code-badge">&lt;</span></td>
+                                <td>Less than</td>
+                                <td><span class="code-badge">10 &lt; 5</span></td>
+                                <td><span class="code-badge">False</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="code-badge">&gt;=</span></td>
+                                <td>Greater than or equal to</td>
+                                <td><span class="code-badge">10 &gt;= 10</span></td>
+                                <td><span class="code-badge">True</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="code-badge">&lt;=</span></td>
+                                <td>Less than or equal to</td>
+                                <td><span class="code-badge">10 &lt;= 5</span></td>
+                                <td><span class="code-badge">False</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <button class="collapsible sub-collapsible">Example Program</button>
+                <div class="content">
+                    <pre><code class="language-python">a = 10
+b = 5
+print("Equal to:", a == b)                 # False
+print("Not equal to:", a != b)             # True
+print("Greater than:", a > b)              # True
+print("Less than:", a < b)                 # False
+print("Greater than or equal to:", a >= b) # True
+print("Less than or equal to:", a <= b)    # False</code></pre>
+                </div>
+            </div>
+
+            <button class="collapsible">Other Operators</button>
+            <div class="content">
+                <ul>
+                    <li><b>Logical:</b> <code>and</code>, <code>or</code>, <code>not</code></li>
+                    <li><b>Assignment:</b> <code>=</code>, <code>+=</code>, <code>-=</code>, <code>*=</code>,
+                        <code>/=</code>, <code>%=</code>, <code>//=</code>, <code>**=</code></li>
+                    <li><b>Membership:</b> <code>in</code>, <code>not in</code></li>
+                    <li><b>Identity:</b> <code>is</code>, <code>is not</code></li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="control-flow">
+            <h2>4. Control Flow</h2>
+
+            <button class="collapsible">If Statements</button>
+            <div class="content">
+                <pre><code class="language-python">age = 18
+if age >= 18:
+    print("Eligible to vote")
+else:
+    print("Not eligible to vote")</code></pre>
+            </div>
+
+            <button class="collapsible">If-Else & If-Elif-Else</button>
+            <div class="content">
+                <pre><code class="language-python">if condition:
+    # true
+else:
+    # false
+
+if cond1:
+    # code1
+elif cond2:
+    # code2
+else:
+    # default</code></pre>
+            </div>
+
+            <button class="collapsible">Match Case (Python 3.10+)</button>
+            <div class="content">
+                <pre><code class="language-python">match var:
+    case 1:
+        print("One")
+    case 2:
+        print("Two")
+    case _:
+        print("Default")</code></pre>
+            </div>
+
+            <button class="collapsible">Loops</button>
+            <div class="content">
+                <pre><code class="language-python">for i in [1, 2, 3]:
+    print(i)
+
+i = 1
+while i <= 5:
+    print(i)
+    i += 1</code></pre>
+                <p>Loop control: <code>break</code> → stop execution, <code>continue</code> → skip current iteration</p>
+            </div>
+        </section>
+
+        <section id="functions">
+            <h2>5. Functions</h2>
+            <pre><code class="language-python">def greet(name):
+    print("Hello", name)
+
+greet("Ravi")
+
+# Arguments
+# *args -> arbitrary positional
+# **kwargs -> arbitrary keyword
+# Lambda -> small anonymous functions
+square = lambda x: x * x
+print(square(5))</code></pre>
+            <p><code>print()</code> outputs data; <code>return</code> passes values back from functions.</p>
+        </section>
+
+        <section id="file-handling">
+            <h2>6. File Handling</h2>
+            <pre><code class="language-python">with open("sample.txt", "a") as file:
+    file.write("Hello World")</code></pre>
+            <p><b>Modes:</b> <code>r</code> (read), <code>w</code> (write), <code>a</code> (append), <code>x</code>
+                (create), <code>b</code> (binary), <code>t</code> (text)</p>
+            <p><b>Read methods:</b> <code>read()</code>, <code>readline()</code>, <code>readlines()</code></p>
+        </section>
+
+        <section id="error-handling">
+            <h2>7. Error & Exception Handling</h2>
+            <pre><code class="language-python">try:
+    x = 10 / 0
+except ZeroDivisionError:
+    print("Cannot divide by zero")
+else:
+    print("No errors")
+finally:
+    print("Always runs")
+
+# Custom exceptions
+raise ValueError("Invalid input")
+
+class MyError(Exception):
+    pass</code></pre>
+        </section>
+
+        <section id="oop">
+            <h2>8. Object-Oriented Programming (OOP)</h2>
+
+            <button class="collapsible">Introduction to OOP</button>
+            <div class="content">
+                <ul>
+                    <li>Organizes code around real-world entities (objects)</li>
+                    <li><b>Benefits:</b> Code reusability, scalable architecture, modular design</li>
+                </ul>
+            </div>
+
+            <button class="collapsible">Core Concepts</button>
+            <div class="content">
+                <ul>
+                    <li><b>Class:</b> Blueprint for creating objects</li>
+                    <li><b>Object:</b> Instance of a class</li>
+                    <li><b>Attribute:</b> Variables attached to an object</li>
+                    <li><b>Method:</b> Functions defined inside a class</li>
+                    <li><b>4 Pillars:</b> Encapsulation, Inheritance, Polymorphism, Abstraction</li>
+                </ul>
+            </div>
+
+            <button class="collapsible">Class Example</button>
+            <div class="content">
+                <pre><code class="language-python">class Student:
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+
+s1 = Student("Ravi", 20)</code></pre>
+            </div>
+        </section>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
